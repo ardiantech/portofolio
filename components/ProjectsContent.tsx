@@ -37,9 +37,11 @@ function ProjectCard({ project, index }: { project: ProjectCardData; index: numb
         className="group relative h-full flex flex-col overflow-hidden bg-white dark:bg-[#06060a] border border-gray-100 dark:border-gray-900 rounded-2xl shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_60px_var(--glow)] focus-within:shadow-[0_20px_60px_var(--glow)]"
       >
         {/* ===== IMAGE ===== */}
-        <div className="relative w-full aspect-[16/10] overflow-hidden shrink-0">
+        <div className="relative w-full aspect-[16/10] overflow-hidden shrink-0 bg-gray-50 dark:bg-[#0d0d15]">
           {/* Fallback gradient (tampil kalau gambar belum ada / gagal dimuat) */}
-          <div className={`absolute inset-0 bg-gradient-to-br ${project.color} ${project.darkColor} opacity-90`} />
+          {(!project.image || imgFailed) && (
+            <div className={`absolute inset-0 bg-gradient-to-br ${project.color} ${project.darkColor} opacity-90`} />
+          )}
 
           {project.image && !imgFailed && (
             <Image

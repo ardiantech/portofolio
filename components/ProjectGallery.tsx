@@ -96,8 +96,10 @@ export function ProjectGallery({
         style={{ "--glow": glow } as CSSProperties}
         className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 shadow-sm dark:border-gray-900 dark:bg-[#0d0d15]"
       >
-        {/* Gradient fallback di belakang gambar */}
-        <div className={`absolute inset-0 bg-gradient-to-br opacity-90 ${color} ${darkColor}`} />
+        {/* Gradient fallback hanya saat gambar gagal dimuat */}
+        {failed[index] && (
+          <div className={`absolute inset-0 bg-gradient-to-br opacity-90 ${color} ${darkColor}`} />
+        )}
 
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
