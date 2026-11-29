@@ -6,8 +6,9 @@ import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp, FaEnvelope, FaReact, FaNodeJs, FaLaravel, FaRegCommentDots } from "react-icons/fa";
-import { SiNextdotjs, SiTypescript, SiMysql, SiProxmox, SiPhp } from "react-icons/si";
+import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp, FaEnvelope, FaReact, FaLaravel, FaRegCommentDots } from "react-icons/fa";
+import { FaGolang } from "react-icons/fa6";
+import { SiNextdotjs, SiTypescript, SiMysql, SiPostgresql, SiProxmox, SiPhp, SiVuedotjs, SiDocker } from "react-icons/si";
 import { STATS_DATA } from "@/constants";
 
 export default function HomeContent() {
@@ -268,10 +269,10 @@ export default function HomeContent() {
               y: { duration: 4.4, repeat: Infinity, ease: "easeInOut" },
             }}
             whileHover={{ scale: 1.2, rotate: -5 }}
-            className="absolute top-[45%] -left-[4%] sm:left-[2%] lg:-left-[2%] z-30 p-2 sm:p-3.5 border bg-white/80 dark:bg-[#040407]/95 border-gray-200 dark:border-[#6cc24a]/20 shadow-sm dark:shadow-[0_0_20px_rgba(108,194,74,0.2)] backdrop-blur-md rounded-xl sm:rounded-2xl w-14 h-14 sm:w-18 sm:h-18 md:w-20 md:h-20 flex flex-col items-center justify-center gap-0.5 sm:gap-1 cursor-pointer"
+            className="absolute top-[45%] -left-[4%] sm:left-[2%] lg:-left-[2%] z-30 p-2 sm:p-3.5 border bg-white/80 dark:bg-[#040407]/95 border-gray-200 dark:border-[#00add8]/20 shadow-sm dark:shadow-[0_0_20px_rgba(0,173,216,0.2)] backdrop-blur-md rounded-xl sm:rounded-2xl w-14 h-14 sm:w-18 sm:h-18 md:w-20 md:h-20 flex flex-col items-center justify-center gap-0.5 sm:gap-1 cursor-pointer"
           >
-            <FaNodeJs className="text-[#6cc24a] text-xl sm:text-2xl md:text-3xl" />
-            <span className="text-[9px] sm:text-[10px] text-gray-500 dark:text-gray-400 font-semibold">Node.js</span>
+            <FaGolang className="text-[#00add8] text-xl sm:text-2xl md:text-3xl" />
+            <span className="text-[9px] sm:text-[10px] text-gray-500 dark:text-gray-400 font-semibold">Go</span>
           </motion.div>
 
           <motion.div
@@ -310,6 +311,25 @@ export default function HomeContent() {
           >
             <SiPhp className="text-[#777bb4] text-xl sm:text-2xl md:text-3xl" />
             <span className="text-[9px] sm:text-[10px] text-gray-500 dark:text-gray-400 font-semibold">PHP</span>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              y: [8, -10, 8],
+            }}
+            transition={{
+              opacity: { duration: 0.5, delay: 1.5 },
+              scale: { duration: 0.5, delay: 1.5 },
+              y: { duration: 4.6, repeat: Infinity, ease: "easeInOut" },
+            }}
+            whileHover={{ scale: 1.2, rotate: 8 }}
+            className="absolute bottom-[2%] left-[6%] sm:bottom-[6%] sm:left-[12%] z-30 p-2 sm:p-3.5 border bg-white/80 dark:bg-[#040407]/95 border-gray-200 dark:border-[#42b883]/20 shadow-sm dark:shadow-[0_0_20px_rgba(66,184,131,0.2)] backdrop-blur-md rounded-xl sm:rounded-2xl w-14 h-14 sm:w-18 sm:h-18 md:w-20 md:h-20 flex flex-col items-center justify-center gap-0.5 sm:gap-1 cursor-pointer"
+          >
+            <SiVuedotjs className="text-[#42b883] text-xl sm:text-2xl md:text-3xl" />
+            <span className="text-[9px] sm:text-[10px] text-gray-500 dark:text-gray-400 font-semibold">Vue</span>
           </motion.div>
         </div>
       </div>
@@ -373,14 +393,23 @@ export default function HomeContent() {
               <div className="flex items-center gap-3 hover:text-[#777bb4] transition cursor-default">
                 <SiPhp className="text-2xl md:text-[32px]" /> PHP
               </div>
-              <div className="flex items-center gap-3 hover:text-[#6cc24a] transition cursor-default">
-                <FaNodeJs className="text-2xl md:text-[26px]" /> Node.js
+              <div className="flex items-center gap-3 hover:text-[#00add8] transition cursor-default">
+                <FaGolang className="text-2xl md:text-[26px]" /> Go
+              </div>
+              <div className="flex items-center gap-3 hover:text-[#42b883] transition cursor-default">
+                <SiVuedotjs className="text-2xl md:text-[26px]" /> Vue
               </div>
               <div className="flex items-center gap-3 hover:text-[#00758f] transition cursor-default">
                 <SiMysql className="text-2xl md:text-[32px]" /> MySQL
               </div>
               <div className="flex items-center gap-3 hover:text-[#e57014] transition cursor-default">
                 <SiProxmox className="text-2xl md:text-[26px]" /> Proxmox
+              </div>
+              <div className="flex items-center gap-3 hover:text-[#4169e1] transition cursor-default">
+                <SiPostgresql className="text-2xl md:text-[26px]" /> PostgreSQL
+              </div>
+              <div className="flex items-center gap-3 hover:text-[#2496ed] transition cursor-default">
+                <SiDocker className="text-2xl md:text-[26px]" /> Docker
               </div>
             </div>
             <div className="flex items-center gap-x-12 text-gray-500 dark:text-gray-400 text-base md:text-xl font-bold whitespace-nowrap" aria-hidden="true">
@@ -399,14 +428,23 @@ export default function HomeContent() {
               <div className="flex items-center gap-3 hover:text-[#777bb4] transition cursor-default">
                 <SiPhp className="text-2xl md:text-[32px]" /> PHP
               </div>
-              <div className="flex items-center gap-3 hover:text-[#6cc24a] transition cursor-default">
-                <FaNodeJs className="text-2xl md:text-[26px]" /> Node.js
+              <div className="flex items-center gap-3 hover:text-[#00add8] transition cursor-default">
+                <FaGolang className="text-2xl md:text-[26px]" /> Go
+              </div>
+              <div className="flex items-center gap-3 hover:text-[#42b883] transition cursor-default">
+                <SiVuedotjs className="text-2xl md:text-[26px]" /> Vue
               </div>
               <div className="flex items-center gap-3 hover:text-[#00758f] transition cursor-default">
                 <SiMysql className="text-2xl md:text-[32px]" /> MySQL
               </div>
               <div className="flex items-center gap-3 hover:text-[#e57014] transition cursor-default">
                 <SiProxmox className="text-2xl md:text-[26px]" /> Proxmox
+              </div>
+              <div className="flex items-center gap-3 hover:text-[#4169e1] transition cursor-default">
+                <SiPostgresql className="text-2xl md:text-[26px]" /> PostgreSQL
+              </div>
+              <div className="flex items-center gap-3 hover:text-[#2496ed] transition cursor-default">
+                <SiDocker className="text-2xl md:text-[26px]" /> Docker
               </div>
             </div>
           </div>

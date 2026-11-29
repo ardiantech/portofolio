@@ -1,23 +1,30 @@
 // constants/index.ts atau di atas file page.tsx kamu
-import { SiNextdotjs, SiTypescript, SiTailwindcss, SiBootstrap, SiLaravel, SiCodeigniter, SiMysql, SiNginx, SiRedis, SiProxmox, SiUbuntu, SiGithub, SiPostman } from "react-icons/si";
+import { SiNextdotjs, SiTypescript, SiTailwindcss, SiBootstrap, SiVuedotjs, SiLaravel, SiCodeigniter, SiMysql, SiPostgresql, SiNginx, SiRedis, SiProxmox, SiUbuntu, SiGithub, SiPostman, SiDocker } from "react-icons/si";
+import { FaGolang } from "react-icons/fa6";
 import { VscVscodeInsiders } from "react-icons/vsc";
 import { DiDatabase } from "react-icons/di"; // Alternatif ikon remote database untuk Navicat
 
 export const SKILLS_DATA = {
   frontend: [
-    { name: "React / Next.js", status: "Main Stack", icon: SiNextdotjs, color: "group-hover:text-black dark:group-hover:text-white" },
+    { name: "Vue.js", status: "Main Stack", icon: SiVuedotjs, color: "group-hover:text-[#42B883]" },
+    { name: "React / Next.js", status: "Intermediate", icon: SiNextdotjs, color: "group-hover:text-black dark:group-hover:text-white" },
     { name: "TypeScript", status: "Intermediate", icon: SiTypescript, color: "group-hover:text-[#3178C6]" },
     { name: "Tailwind CSS", status: "Intermediate", icon: SiTailwindcss, color: "group-hover:text-[#06B6D4]" },
     { name: "Bootstrap", status: "Intermediate", icon: SiBootstrap, color: "group-hover:text-[#7952B3]" },
   ],
   backend: [
     { name: "PHP (Laravel)", status: "Main Stack", icon: SiLaravel, color: "group-hover:text-[#FF2D20]" },
+    { name: "Go (Golang)", status: "Intermediate", icon: FaGolang, color: "group-hover:text-[#00ADD8]" },
     { name: "PHP (CodeIgniter)", status: "Intermediate", icon: SiCodeigniter, color: "group-hover:text-[#EE4323]" },
   ],
-  database: [{ name: "MySQL", status: "Main RDBMS", icon: SiMysql, color: "group-hover:text-[#4479A1]" }],
+  database: [
+    { name: "MySQL", status: "Main RDBMS", icon: SiMysql, color: "group-hover:text-[#4479A1]" },
+    { name: "PostgreSQL", status: "RDBMS", icon: SiPostgresql, color: "group-hover:text-[#4169E1]" },
+  ],
   devops: [
     { name: "Nginx", desc: "Reverse Proxy & Server", icon: SiNginx, color: "group-hover:text-[#009639]" },
     { name: "Redis", desc: "Caching & Session", icon: SiRedis, color: "group-hover:text-[#DC382D]" },
+    { name: "Docker", desc: "Containerization", icon: SiDocker, color: "group-hover:text-[#2496ED]" },
     { name: "Proxmox", desc: "Virtualization & VM", icon: SiProxmox, color: "group-hover:text-[#E57024]" },
     { name: "Ubuntu", desc: "OS for Virtualization", icon: SiUbuntu, color: "group-hover:text-[#E95420]" },
     { name: "Git / GitHub", desc: "Version Control", icon: SiGithub, color: "group-hover:text-[#181717] dark:group-hover:text-white" },

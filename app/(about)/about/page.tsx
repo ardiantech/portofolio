@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     url: "/about",
     title: "About Me | Rizal Ardianto",
     description:
-      "Fullstack Developer dengan 2+ tahun pengalaman. Spesialis React/Next.js dan Laravel. Lihat perjalanan karier dan filosofi kerja saya.",
+      "Fullstack Developer dengan 2+ tahun pengalaman. Spesialis React/Next.js, Vue, Laravel, dan Golang. Lihat perjalanan karier dan filosofi kerja saya.",
   },
 };
 

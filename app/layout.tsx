@@ -23,16 +23,21 @@ export const metadata: Metadata = {
     template: "%s | Rizal Ardianto",
   },
   description:
-    "Rizal Ardianto — Fullstack Web Developer spesialis React/Next.js & Laravel. Berpengalaman 2+ tahun membangun aplikasi web modern, sistem informasi pemerintah, dan solusi digital enterprise.",
+    "Rizal Ardianto — Fullstack Web Developer spesialis React/Next.js, Vue, Laravel & Golang. Berpengalaman 2+ tahun membangun aplikasi web modern, sistem informasi pemerintah, dan solusi digital enterprise.",
   keywords: [
     "Rizal Ardianto",
     "Fullstack Developer",
     "Web Developer Indonesia",
     "Next.js Developer",
     "React Developer",
+    "Vue Developer",
     "Laravel Developer",
+    "Golang Developer",
     "PHP Developer",
+    "Go Developer",
     "TypeScript",
+    "PostgreSQL",
+    "Docker",
     "Portfolio Web Developer",
     "Pekalongan",
     "Jawa Tengah",
@@ -59,7 +64,7 @@ export const metadata: Metadata = {
     siteName: "Rizal Ardianto Portfolio",
     title: "Rizal Ardianto | Fullstack Web Developer",
     description:
-      "Fullstack Web Developer spesialis React/Next.js & Laravel. Lihat portofolio, skill, dan pengalaman profesional saya.",
+      "Fullstack Web Developer spesialis React/Next.js, Vue, Laravel & Golang. Lihat portofolio, skill, dan pengalaman profesional saya.",
     images: [
       {
         url: "/image/profile.png",
@@ -73,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Rizal Ardianto | Fullstack Web Developer",
     description:
-      "Fullstack Web Developer spesialis React/Next.js & Laravel. Lihat portofolio, skill, dan pengalaman saya.",
+      "Fullstack Web Developer spesialis React/Next.js, Vue, Laravel & Golang. Lihat portofolio, skill, dan pengalaman saya.",
     images: ["/image/profile.png"],
   },
   alternates: {
@@ -99,7 +104,7 @@ const jsonLd = {
   telephone: "+6282329175088",
   jobTitle: "Fullstack Web Developer",
   description:
-    "Fullstack Web Developer spesialis React/Next.js dan Laravel dengan 2+ tahun pengalaman membangun aplikasi web modern dan sistem informasi.",
+    "Fullstack Web Developer spesialis React/Next.js, Vue, Laravel dan Golang dengan 2+ tahun pengalaman membangun aplikasi web modern dan sistem informasi.",
   image: `${BASE_URL}/image/profile.png`,
   address: {
     "@type": "PostalAddress",
@@ -115,10 +120,14 @@ const jsonLd = {
   knowsAbout: [
     "Next.js",
     "React",
+    "Vue.js",
     "TypeScript",
     "Laravel",
+    "Golang",
     "PHP",
     "MySQL",
+    "PostgreSQL",
+    "Docker",
     "Tailwind CSS",
     "Nginx",
     "Redis",

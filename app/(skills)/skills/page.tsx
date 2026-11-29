@@ -3,7 +3,7 @@ import { SkillsContent } from "@/components/SkillsContent";
 
 export const metadata: Metadata = {
   title: "Skills & Technologies",
-  description: "Tech stack dan keahlian teknis Rizal Ardianto — Frontend (React, Next.js, TypeScript), Backend (Laravel, PHP), Database (MySQL), DevOps (Nginx, Redis, Proxmox, Ubuntu), dan toolkits profesional.",
+  description: "Tech stack dan keahlian teknis Rizal Ardianto — Frontend (React, Next.js, Vue, TypeScript), Backend (Laravel, Golang, PHP), Database (MySQL, PostgreSQL), DevOps (Docker, Nginx, Redis, Proxmox, Ubuntu), dan toolkits profesional.",
   alternates: {
     canonical: "/skills",
   },

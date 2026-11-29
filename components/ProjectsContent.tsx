@@ -5,9 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-import { PROJECTS_DATA } from "@/constants";
-
-type Project = (typeof PROJECTS_DATA)[number];
+import type { ProjectCardData } from "@/lib/project-types";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const ALL = "Semua";
@@ -19,7 +17,7 @@ const hasLink = (url?: string) => !!url && url !== "#";
 /* Project card                                                        */
 /* ------------------------------------------------------------------ */
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project, index }: { project: ProjectCardData; index: number }) {
   const [imgFailed, setImgFailed] = useState(false);
   const reduceMotion = useReducedMotion();
 
@@ -39,11 +37,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         className="group relative h-full flex flex-col overflow-hidden bg-white dark:bg-[#06060a] border border-gray-100 dark:border-gray-900 rounded-2xl shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_60px_var(--glow)] focus-within:shadow-[0_20px_60px_var(--glow)]"
       >
         {/* ===== IMAGE ===== */}
-        <div className="relative w-full h-52 sm:h-48 overflow-hidden shrink-0">
+        <div className="relative w-full aspect-[16/10] overflow-hidden shrink-0">
           {/* Fallback gradient (tampil kalau gambar belum ada / gagal dimuat) */}
           <div className={`absolute inset-0 bg-gradient-to-br ${project.color} ${project.darkColor} opacity-90`} />
 
-          {!imgFailed && (
+          {project.image && !imgFailed && (
             <Image
               src={project.image}
               alt={`Screenshot ${project.title}`}
@@ -51,7 +49,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               priority={index < 2}
               sizes="(max-width: 768px) 100vw, 50vw"
               onError={() => setImgFailed(true)}
-              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+              className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           )}
 
@@ -66,7 +64,16 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         {/* ===== BODY ===== */}
         <div className="flex flex-1 flex-col p-5 sm:p-6 gap-4">
           <div className="space-y-1.5">
-            <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 dark:text-white tracking-tight">{project.title}</h3>
+            <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+              {/* Seluruh kartu bisa diklik lewat stretched link ini */}
+              <Link
+                href={`/projects/${project.slug}`}
+                aria-label={`Lihat detail ${project.title}`}
+                className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none"
+              >
+                {project.title}
+              </Link>
+            </h3>
             <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{project.description}</p>
           </div>
 
@@ -89,7 +96,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Buka live demo ${project.title}`}
-                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-pink-500 dark:from-[#5046e5] dark:to-[#7c3aed] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 dark:shadow-[#5046e5]/30 transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 dark:focus-visible:outline-purple-400"
+                  className="relative z-10 inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-pink-500 dark:from-[#5046e5] dark:to-[#7c3aed] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 dark:shadow-[#5046e5]/30 transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 dark:focus-visible:outline-purple-400"
                 >
                   <FaExternalLinkAlt className="text-xs" />
                   Live Demo
@@ -102,7 +109,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Lihat kode ${project.title} di GitHub`}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-500 transition hover:border-gray-300 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 dark:border-gray-800 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-white dark:focus-visible:outline-purple-400"
+                  className="relative z-10 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-500 transition hover:border-gray-300 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 dark:border-gray-800 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-white dark:focus-visible:outline-purple-400"
                 >
                   <FaGithub className="text-base" />
                   GitHub
@@ -131,17 +138,20 @@ const headerItem = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 
-export default function ProjectsContent() {
+export default function ProjectsContent({ projects = [] }: { projects?: ProjectCardData[] }) {
   const [activeCategory, setActiveCategory] = useState<string>(ALL);
 
   const categories = useMemo(() => {
-    const unique = Array.from(new Set(PROJECTS_DATA.map((p) => p.category)));
+    const unique = Array.from(new Set(projects.map((p) => p.category)));
     return [ALL, ...unique];
-  }, []);
+  }, [projects]);
 
-  const countOf = (category: string) => (category === ALL ? PROJECTS_DATA.length : PROJECTS_DATA.filter((p) => p.category === category).length);
+  const countOf = (category: string) => (category === ALL ? projects.length : projects.filter((p) => p.category === category).length);
 
-  const filtered = useMemo(() => (activeCategory === ALL ? PROJECTS_DATA : PROJECTS_DATA.filter((p) => p.category === activeCategory)), [activeCategory]);
+  const filtered = useMemo(
+    () => (activeCategory === ALL ? projects : projects.filter((p) => p.category === activeCategory)),
+    [activeCategory, projects],
+  );
 
   return (
     <div className="space-y-10 pb-12">
